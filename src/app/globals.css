@@ -284,6 +284,50 @@ li.group:has(.record:focus-visible) { z-index: 10; }
 .record:focus-visible .sleeve { transform: translateX(-6%) rotate(-2deg); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ---------------- Movies: film strip ---------------- */
+.film {
+  --sprocket: repeating-linear-gradient(to bottom, transparent 0 6px, rgb(255 255 255 / 0.85) 6px 12px, transparent 12px 18px);
+  position: relative;
+  aspect-ratio: 2 / 3;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #0d0d0f;
+  box-shadow: 0 20px 40px -14px rgb(0 0 0 / 0.6);
+  outline-offset: 6px;
+  transform: perspective(900px) rotateX(5deg);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* sprocket holes down both edges */
+.film::before,
+.film::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--sprocket);
+  background-size: 6px 18px;
+  border-radius: 1px;
+  opacity: 0.55;
+  animation: reel 0.6s linear infinite;
+  animation-play-state: paused;
+}
+.film::before { left: 3px; }
+.film::after { right: 3px; }
+.film-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.group:hover .film,
+.film:focus-visible { transform: perspective(900px) rotateX(0) translateY(-10px) scale(1.02); }
+.group:hover .film::before,
+.group:hover .film::after,
+.film:focus-visible::before,
+.film:focus-visible::after { animation-play-state: running; }
+@keyframes reel { to { background-position: 0 18px; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .blob { animation: none; }

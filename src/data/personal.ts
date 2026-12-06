@@ -14,12 +14,12 @@ export type Favorite = {
   color?: string;
 };
 
-export const personalIntro = "The books and records I keep coming back to.";
+export const personalIntro = "The books, records and films I keep coming back to.";
 
 export const favoriteBooks: Favorite[] = [
   { title: "The Girl with the Dragon Tattoo", by: "Stieg Larsson", cover: "/favorites/dragon-tattoo.jpg", color: "#c9d42b" },
   { title: "The Hitchhiker's Guide to the Galaxy", by: "Douglas Adams", cover: "/favorites/hitchhikers-guide.jpg", color: "#1e3a5f" },
-  { title: "לבד בתיאטרון המוות", rtl: true, color: "#7f1d1d" }, // add `by` and a cover in /public/favorites if you like
+  { title: "I Am Pilgrim", by: "Terry Hayes", cover: "/favorites/i-am-pilgrim.jpg", color: "#0e7490" },
   { title: "The Hobbit", by: "J.R.R. Tolkien", cover: "/favorites/the-hobbit.jpg", color: "#b45309" },
   { title: "Harry Potter and the Goblet of Fire", by: "J.K. Rowling", cover: "/favorites/goblet-of-fire.jpg", color: "#9a3412" },
 ];
@@ -33,5 +33,9 @@ export const favoriteAlbums: Favorite[] = [
 ];
 
 export const favoriteMovies: Favorite[] = [
-  // { title: "Movie title", by: "Director", cover: "/favorites/movie.jpg" },
+  { title: "Interstellar", by: "Christopher Nolan, 2014", cover: "/favorites/interstellar.jpg" },
+  { title: "The Lord of the Rings: The Fellowship of the Ring", by: "Peter Jackson, 2001", cover: "/favorites/fellowship.jpg" },
+  { title: "Pirates of the Caribbean: The Curse of the Black Pearl", by: "Gore Verbinski, 2003", cover: "/favorites/pirates.png" },
+  { title: "The Matrix", by: "The Wachowskis, 1999", cover: "/favorites/matrix.png" },
+  { title: "Kill Bill: Volume 1", by: "Quentin Tarantino, 2003", cover: "/favorites/kill-bill.png" },
 ];

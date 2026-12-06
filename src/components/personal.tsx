@@ -93,6 +93,32 @@ function Album({ item, rank, index }: { item: Favorite; rank: number; index: num
   );
 }
 
+/* ---------------------------------------------------------------- */
+/*  Movies: poster in a film strip that rolls on hover              */
+/* ---------------------------------------------------------------- */
+
+function Poster({ item, rank, index }: { item: Favorite; rank: number; index: number }) {
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 40, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, ease, delay: index * 0.09 }}
+      className="group"
+    >
+      <div className="film" tabIndex={0} aria-label={`${item.title}, ${item.by}`}>
+        <div className="film-frame">
+          {item.cover && (
+            <Image src={item.cover} alt={`Poster for ${item.title}`} fill sizes="(min-width: 768px) 18vw, 45vw" className="object-cover" />
+          )}
+          <span className="book-shine" aria-hidden />
+        </div>
+      </div>
+      <Caption item={item} rank={rank} />
+    </motion.li>
+  );
+}
+
 function Shelf({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-14 first:mt-0">
@@ -134,7 +160,7 @@ export function Personal() {
       {favoriteMovies.length > 0 && (
         <Shelf title="Top 5 movies">
           {favoriteMovies.slice(0, 5).map((m, i) => (
-            <Book key={m.title} item={m} rank={i + 1} index={i} />
+            <Poster key={m.title} item={m} rank={i + 1} index={i} />
           ))}
         </Shelf>
       )}
