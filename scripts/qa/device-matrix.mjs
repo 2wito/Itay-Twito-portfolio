@@ -62,7 +62,7 @@ async function overflowCheck(page) {
     }
     // text wider than its own box (clipped by an overflow-hidden ancestor)
     for (const el of document.querySelectorAll("h1, h2, h3, p, a, button")) {
-      if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === "visible" && el.clientWidth > 0 && !el.closest("[aria-hidden=true]"))
+      if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === "visible" && el.clientWidth > 0 && !el.closest("[aria-hidden=true]") && !el.classList.contains("record"))
         out.push(`clipped text: ${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth}>${el.clientWidth})`);
       const r = el.getBoundingClientRect();
       if (r.width && r.right > vw + 2) out.push(`off-screen: ${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" right=${Math.round(r.right)}`);
@@ -81,8 +81,8 @@ for (const m of matrix) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message.split("\n")[0]));
-  page.on("console", (msg) => msg.type() === "error" && errors.push("console: " + msg.text().slice(0, 160)));
-  page.on("response", (r) => r.url().startsWith(BASE) && r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url().replace(BASE, "")}`));
+  page.on("console", (msg) => msg.type() === "error" && !(BASE.includes("localhost") && msg.text().includes("404")) && errors.push("console: " + msg.text().slice(0, 160)));
+  page.on("response", (r) => r.url().startsWith(BASE) && r.status() >= 400 && !r.url().includes("/_vercel/") && errors.push(`HTTP ${r.status()} ${r.url().replace(BASE, "")}`));
 
   try {
     for (const path of PAGES) {

@@ -226,7 +226,8 @@ body {
 /* lift the hovered record so its vinyl slides over the neighbor, not under it */
 li.group:has(.record) { position: relative; z-index: 0; }
 li.group:has(.record):hover,
-li.group:has(.record:focus-visible) { z-index: 10; }
+li.group:has(.record:focus-visible),
+li.group:has(.record.is-playing) { z-index: 10; }
 .sleeve {
   position: absolute;
   inset: 0;
@@ -277,11 +278,41 @@ li.group:has(.record:focus-visible) { z-index: 10; }
   transform: translate(-50%, -50%);
 }
 .group:hover .vinyl,
-.record:focus-visible .vinyl { transform: translateX(42%); }
-.group:hover .vinyl-label,
-.record:focus-visible .vinyl-label { animation-play-state: running; }
+.record:focus-visible .vinyl,
+.record.is-playing .vinyl { transform: translateX(42%); }
+.record.is-playing .vinyl-label { animation-play-state: running; }
 .group:hover .sleeve,
-.record:focus-visible .sleeve { transform: translateX(-6%) rotate(-2deg); }
+.record:focus-visible .sleeve,
+.record.is-playing .sleeve { transform: translateX(-6%) rotate(-2deg); }
+/* only spin while actually playing, so hover alone reads as "pull it out" */
+.record:not(.is-playing) .vinyl-label { animation-play-state: paused; }
+
+.play-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.group:hover .play-badge,
+.record:focus-visible .play-badge,
+.record.is-playing .play-badge { opacity: 1; transform: none; }
+@media (hover: none) { .play-badge { opacity: 1; transform: none; } }
+
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.eq span { width: 2px; background: currentColor; border-radius: 1px; animation: eq 0.9s ease-in-out infinite; }
+.eq span:nth-child(2) { animation-delay: -0.3s; }
+.eq span:nth-child(3) { animation-delay: -0.6s; }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------------- Movies: film strip ---------------- */
