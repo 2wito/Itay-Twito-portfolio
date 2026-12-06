@@ -39,7 +39,6 @@ export type ContactChannel = {
 /*  Contact channels — plug in your handles here                       */
 /* ------------------------------------------------------------------ */
 const EMAIL = "itay2wito@gmail.com";
-const PHONE_DISPLAY = "+972-53-277-7144";
 const PHONE_E164 = "+972532777144"; // digits only, with country code
 const SIGNAL_USERNAME = ""; // e.g. "itay.42" — leave "" to use your phone number
 const LINKEDIN = "https://www.linkedin.com/in/itay-twito";
@@ -60,15 +59,14 @@ export const contactChannels: ContactChannel[] = (
     {
       id: "phone",
       label: "Phone",
-      display: PHONE_DISPLAY,
+      display: "Call me",
       href: `tel:${PHONE_E164}`,
-      copy: PHONE_DISPLAY,
-      hint: "Call or text, Israel time (GMT+2)",
+      hint: "Tap to call, Israel time (GMT+2)",
     },
     {
       id: "whatsapp",
       label: "WhatsApp",
-      display: PHONE_DISPLAY,
+      display: "Chat on WhatsApp",
       href: `https://wa.me/${PHONE_E164.replace("+", "")}?text=${encodeURIComponent(
         "Hi Itay, I saw your portfolio and wanted to talk about a role."
       )}`,
@@ -77,11 +75,11 @@ export const contactChannels: ContactChannel[] = (
     {
       id: "signal",
       label: "Signal",
-      display: SIGNAL_USERNAME ? `@${SIGNAL_USERNAME}` : PHONE_DISPLAY,
+      display: SIGNAL_USERNAME ? `@${SIGNAL_USERNAME}` : "Message on Signal",
       href: SIGNAL_USERNAME
         ? `https://signal.me/#u/${SIGNAL_USERNAME}`
         : `https://signal.me/#p/${PHONE_E164}`,
-      copy: SIGNAL_USERNAME ? SIGNAL_USERNAME : PHONE_DISPLAY,
+      copy: SIGNAL_USERNAME || undefined,
       hint: "End-to-end encrypted chat",
     },
     {
