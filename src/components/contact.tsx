@@ -109,7 +109,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:flex-row sm:px-8">
         <p>
-          {profile.name}. Built with Next.js, Tailwind and Framer Motion.
+          {profile.name}. {profile.status}.
         </p>
         <a href="#top" className="-my-2 inline-flex min-h-11 items-center px-2 transition-colors hover:text-fg">
           Back to top

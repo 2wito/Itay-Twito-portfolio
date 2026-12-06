@@ -32,20 +32,22 @@ export function Hero() {
         <div className="grain absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 pt-32 sm:px-8 md:pb-14">
-        <p
-          className="fade-up mb-6 inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-glass px-3.5 py-1.5 text-sm"
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:px-8 md:pb-14">
+        {/* The site's main message: available for a junior role */}
+        <a
+          href="#looking-for"
+          className="fade-up mb-6 inline-flex min-h-11 w-fit items-center gap-3 rounded-full border border-emerald-500/40 bg-emerald-500/10 py-2 pl-3.5 pr-4 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 sm:text-base dark:text-emerald-300"
           style={{ animationDelay: "0.1s" }}
         >
-          <span className="relative flex size-2">
+          <span className="relative flex size-2.5">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
           </span>
           {profile.status}
-        </p>
+        </a>
 
         <h1 className="font-display text-[clamp(3.6rem,19vw,13.5rem)] font-extrabold leading-[0.86] tracking-[-0.045em]">
-          <span className="sr-only">{profile.name}</span>
+          <span className="sr-only">{profile.name}, {profile.title}</span>
           <SplitWord word={profile.firstName} delay={0.15} />
           <br />
           {/* The gradient sits on the animated element itself: background-clip:text
@@ -59,9 +61,8 @@ export function Hero() {
 
         <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div className="max-w-xl">
-            <p className="text-xl font-medium leading-snug sm:text-2xl">
-              {profile.title}. {profile.degree}.
-            </p>
+            <p className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{profile.title}</p>
+            <p className="mt-1.5 text-lg font-medium leading-snug text-fg/90 sm:text-xl">{profile.degree}</p>
             <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">{profile.tagline}</p>
             <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted">
               <MapPin className="size-4" aria-hidden /> {profile.location}
@@ -70,8 +71,14 @@ export function Hero() {
 
           <div className="fade-up flex flex-wrap gap-3" style={{ animationDelay: "0.7s" }}>
             <a
-              href="#resume"
+              href="#contact"
               className="inline-flex h-12 items-center rounded-full bg-fg px-6 font-medium text-bg transition-opacity duration-200 hover:opacity-85"
+            >
+              Hire me
+            </a>
+            <a
+              href="#resume"
+              className="inline-flex h-12 items-center rounded-full border border-line-strong bg-glass px-6 font-medium transition-colors duration-200 hover:border-cyan hover:text-cyan"
             >
               View resume
             </a>
@@ -80,14 +87,14 @@ export function Hero() {
               download="Itay-Twito-CV.pdf"
               className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-glass px-6 font-medium transition-colors duration-200 hover:border-cyan hover:text-cyan"
             >
-              <Download className="size-4" aria-hidden /> Download CV
+              <Download className="size-4" aria-hidden /> CV
             </a>
           </div>
         </div>
 
         <a
-          href="#resume"
-          className="fade-up mt-12 hidden w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-fg md:inline-flex"
+          href="#looking-for"
+          className="fade-up mt-10 hidden min-h-11 w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-fg md:inline-flex"
           style={{ animationDelay: "1.1s" }}
         >
           <ArrowDown className="size-4 animate-bounce" aria-hidden /> Scroll

@@ -1,13 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, Moon, Sun, X } from "lucide-react";
+import { Download, House, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { useEffect, useState } from "react";
 
 const links = [
+  { href: "/#top", label: "Home", icon: true },
   { href: "/#resume", label: "Resume" },
   { href: "/ai", label: "AI" },
   { href: "/#projects", label: "Projects" },
@@ -57,13 +58,14 @@ export function Nav() {
           <span className="sr-only sm:hidden">Itay Twito home</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-0.5 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2 text-sm text-muted transition-colors duration-200 hover:text-fg"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm text-muted transition-colors duration-200 hover:text-fg lg:px-4"
             >
+              {l.icon && <House className="size-3.5" aria-hidden />}
               {l.label}
             </Link>
           ))}
@@ -77,16 +79,32 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-1">
-          <ThemeToggle />
+          {/* Always-visible Home button on phones and tablets (desktop has it in the link row) */}
+          <Link
+            href="/#top"
+            aria-label="Home"
+            title="Home"
+            className="grid size-10 place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-fg lg:hidden"
+          >
+            <House className="size-[18px]" aria-hidden />
+          </Link>
+          <span className="max-[379px]:hidden">
+            <ThemeToggle />
+          </span>
           <Link
             href="/#contact"
-            className="hidden rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-85 sm:inline-flex"
+            title={profile.status}
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-3.5 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-85 sm:px-4"
           >
-            Get in touch
+            <span className="relative flex size-2" aria-hidden>
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
+            Hire me
           </Link>
           <button
             type="button"
-            className="grid size-10 cursor-pointer place-items-center rounded-full text-muted hover:text-fg md:hidden"
+            className="grid size-10 cursor-pointer place-items-center rounded-full text-muted hover:text-fg lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -105,15 +123,16 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-glass p-2 backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-glass p-2 backdrop-blur-xl lg:hidden"
           >
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-2xl px-4 py-3 font-display text-2xl font-bold hover:bg-surface-2"
+                className="flex items-center gap-2 rounded-2xl px-4 py-3 font-display text-2xl font-bold hover:bg-surface-2"
               >
+                {l.icon && <House className="size-5" aria-hidden />}
                 {l.label}
               </Link>
             ))}
@@ -125,6 +144,10 @@ export function Nav() {
             >
               <Download className="size-5" aria-hidden /> Download CV
             </a>
+            <div className="flex items-center justify-between rounded-2xl px-4 py-2 min-[380px]:hidden">
+              <span className="font-display text-lg font-bold">Theme</span>
+              <ThemeToggle />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

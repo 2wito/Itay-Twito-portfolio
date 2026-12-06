@@ -106,7 +106,8 @@ for (const m of matrix) {
     await page.waitForTimeout(600);
 
     // small text / tap targets on mobile
-    if (isMobile) {
+    const menuMode = await page.getByRole("button", { name: "Open menu" }).isVisible();
+    if (isMobile || menuMode) {
       const small = await page.evaluate(() => {
         const out = { tiny: [], targets: [] };
         for (const el of document.querySelectorAll("a, button, [role=button], input")) {
@@ -137,7 +138,7 @@ for (const m of matrix) {
         if (!(await link.isVisible())) issue(m.name, "mobile menu did not open");
         else {
           await link.click();
-          await page.waitForTimeout(1200);
+          await page.waitForTimeout(2000);
           const top = await page.evaluate(() => document.getElementById("projects").getBoundingClientRect().top);
           if (Math.abs(top) > 160) issue(m.name, `menu link Projects did not scroll to section (top=${Math.round(top)})`);
           if (await page.locator("#mobile-menu").isVisible()) issue(m.name, "mobile menu stayed open after navigating");
@@ -150,13 +151,31 @@ for (const m of matrix) {
       if (Math.abs(top) > 160) issue(m.name, `nav link Projects did not scroll (top=${Math.round(top)})`);
     }
 
-    // theme toggle
+    // theme toggle (in the bar, or inside the menu on very small phones)
+    const toggleTheme = async () => {
+      const t = page.getByRole("button", { name: "Toggle light and dark mode" });
+      if (!(await t.first().isVisible())) {
+        await page.getByRole("button", { name: "Open menu" }).click();
+        await page.waitForTimeout(300);
+      }
+      await t.locator("visible=true").first().click();
+      await page.waitForTimeout(300);
+      if (await page.locator("#mobile-menu").isVisible()) {
+        await page.getByRole("button", { name: "Close menu" }).click();
+        await page.locator("#mobile-menu").waitFor({ state: "detached" });
+      }
+    };
     const before = await page.evaluate(() => document.documentElement.className);
-    await page.getByRole("button", { name: "Toggle light and dark mode" }).click();
-    await page.waitForTimeout(300);
+    await toggleTheme();
     const after = await page.evaluate(() => document.documentElement.className);
     if (before === after) issue(m.name, "theme toggle did nothing");
-    await page.getByRole("button", { name: "Toggle light and dark mode" }).click();
+    await toggleTheme();
+
+    // Home button returns to the top
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await page.getByRole("link", { name: "Home", exact: true }).locator("visible=true").first().click();
+    await page.waitForTimeout(1500);
+    if ((await page.evaluate(() => scrollY)) > 5) issue(m.name, "Home button did not return to the top");
 
     // filters
     await page.getByRole("button", { name: /^Backend & DevOps/ }).click();
@@ -202,7 +221,8 @@ for (const m of matrix) {
     await page.getByRole("link", { name: "All projects" }).click();
     await page.waitForURL((u) => u.pathname === "/", { timeout: 10000 }).catch(() => issue(m.name, "All projects link did not go home"));
   } catch (e) {
-    issue(m.name, "TEST CRASH: " + e.message.split("\n")[0]);
+    const where = (e.stack || "").split("\n").find((l) => l.includes("device-matrix")) || "";
+    issue(m.name, "TEST CRASH: " + e.message.split("\n").slice(0, 3).join(" / ") + " @ " + where.trim());
   }
 
   const uniqueErrors = [...new Set(errors)];

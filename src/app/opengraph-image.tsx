@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { profile } from "@/data/profile";
 
-export const alt = `${profile.name} — Software Engineer. B.Sc. Computer Science, 96 GPA. Open to software engineering roles.`;
+export const alt = `${profile.name} — Junior Software Engineer, open to work. B.Sc. Computer Science, 96 GPA.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -67,7 +67,7 @@ export default async function OgImage() {
           <div style={{ display: "flex", fontFamily: "Syne", fontSize: 76, letterSpacing: -3, lineHeight: 1, marginTop: 26 }}>
             {profile.name}
           </div>
-          <div style={{ display: "flex", fontSize: 30, color: "#22d3ee", marginTop: 14 }}>Software Engineer</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#22d3ee", marginTop: 14 }}>Junior Software Engineer</div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 30 }}>
             {facts.map((f) => (
@@ -93,7 +93,7 @@ export default async function OgImage() {
               }}
             >
               <div style={{ width: 10, height: 10, borderRadius: 10, background: "#34d399" }} />
-              Open to Software Engineering roles
+              Open to Junior Software Engineer roles
             </div>
             <div style={{ display: "flex", fontSize: 21, color: "#a1a1aa" }}>itay-twito.com</div>
           </div>

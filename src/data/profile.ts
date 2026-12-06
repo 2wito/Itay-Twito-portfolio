@@ -9,10 +9,12 @@ export const profile = {
   name: "Itay Twito",
   firstName: "Itay",
   lastName: "Twito",
-  title: "Software Engineer",
+  title: "Junior Software Engineer",
   degree: "B.Sc. Computer Science — 96 GPA, Dean's List",
   location: "Holon / Tel Aviv, Israel",
-  status: "Open to Software Engineering Roles",
+  status: "Open to Junior Software Engineer roles",
+  /** Short form for tight spaces (nav button, share banner pill). */
+  statusShort: "Open to work",
   photo: "/profile.jpg",
   siteUrl: "https://www.itay-twito.com",
   githubUser: "2wito",
@@ -21,6 +23,23 @@ export const profile = {
   resumePdf: "/Itay-Twito-CV.pdf",
   summary:
     "Computer Science graduate from HIT with a 96 GPA and Dean's List all three years. For the past 1.5+ years I've worked at a leading cybersecurity company in Tel Aviv, combining NOC and QA in a 24/7 global operation with building the internal tools my team runs on. I build with Claude Code, Cursor and LLM APIs at work and at home, and I wrote a Hebrew guide that teaches non-developers to do the same.",
+};
+
+/** The "what I'm looking for" block right under the hero. */
+export const lookingFor = {
+  heading: "Looking for a Junior Software Engineer role",
+  lead: "Hiring a junior engineer? I want to join a product team and build software full time. I already ship full-stack products, and I know what happens to code after it reaches production.",
+  wants: [
+    { label: "Role", value: "Junior Software Engineer" },
+    { label: "Team", value: "A product team in a development environment" },
+    { label: "Location", value: "Holon / Tel Aviv, Israel" },
+  ],
+  brings: [
+    "Full-stack TypeScript: React, Next.js, Node.js, PostgreSQL",
+    "Real products shipped and used: dashboards, exam simulator, AI apps",
+    "1.5+ years in a 24/7 production operation: deployments, QA, incident root-cause",
+    "Fast with AI coding tools, with the CS fundamentals to check the output",
+  ],
 };
 
 export type ContactChannel = {
@@ -52,7 +71,7 @@ export const contactChannels: ContactChannel[] = (
       id: "email",
       label: "Email",
       display: EMAIL,
-      href: `mailto:${EMAIL}?subject=${encodeURIComponent("Software Engineering role")}`,
+      href: `mailto:${EMAIL}?subject=${encodeURIComponent("Junior Software Engineer role")}`,
       copy: EMAIL,
       hint: "Best for job offers and intros",
     },

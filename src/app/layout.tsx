@@ -10,16 +10,17 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 const description =
-  "Software Engineer in Tel Aviv. B.Sc. Computer Science, 96 GPA, Dean's List. I build full-stack products with advanced AI tools and teach others to do the same. Open to software engineering roles.";
+  "Junior Software Engineer, open to work in Tel Aviv. B.Sc. Computer Science, 96 GPA, Dean's List. I build full-stack products with TypeScript, Node.js and advanced AI tools. Looking for a junior software engineering role on a product team.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: { default: `${profile.name} — Software Engineer`, template: `%s · ${profile.name}` },
+  title: { default: `${profile.name} — Junior Software Engineer | Open to work`, template: `%s · ${profile.name}` },
   description,
   keywords: [
     "Itay Twito",
-    "Software Engineer",
     "Junior Software Engineer",
+    "Open to work",
+    "Software Engineer",
     "Full-Stack Developer",
     "Next.js",
     "TypeScript",
@@ -35,13 +36,13 @@ export const metadata: Metadata = {
     type: "profile",
     url: "/",
     siteName: profile.name,
-    title: `${profile.name} — Software Engineer`,
+    title: `${profile.name} — Junior Software Engineer | Open to work`,
     description,
     locale: "en_US",
     firstName: profile.firstName,
     lastName: profile.lastName,
   },
-  twitter: { card: "summary_large_image", title: `${profile.name} — Software Engineer`, description },
+  twitter: { card: "summary_large_image", title: `${profile.name} — Junior Software Engineer | Open to work`, description },
   robots: { index: true, follow: true },
 };
 
@@ -59,6 +60,7 @@ const jsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.title,
+  seeks: { "@type": "Demand", description: "Junior Software Engineer role on a product team in the Tel Aviv area" },
   url: profile.siteUrl,
   address: { "@type": "PostalAddress", addressLocality: "Tel Aviv", addressCountry: "IL" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Holon Institute of Technology" },
