@@ -1,54 +1,143 @@
-import { BookOpen, Clapperboard, Disc3 } from "lucide-react";
+"use client";
+
+import { motion } from "framer-motion";
+import Image from "next/image";
 import { favoriteAlbums, favoriteBooks, favoriteMovies, personalIntro, type Favorite } from "@/data/personal";
 
-const lists = [
-  { id: "books", label: "Books", icon: BookOpen, items: favoriteBooks },
-  { id: "albums", label: "Albums", icon: Disc3, items: favoriteAlbums },
-  { id: "movies", label: "Movies", icon: Clapperboard, items: favoriteMovies },
-];
+const ease = [0.16, 1, 0.3, 1] as const;
 
-function List({ label, icon: Icon, items }: { label: string; icon: typeof BookOpen; items: Favorite[] }) {
+function Caption({ item, rank }: { item: Favorite; rank: number }) {
   return (
-    <div className="rounded-3xl border border-line bg-surface/80 p-6 backdrop-blur-sm dark:bg-surface/50">
-      <h3 className="flex items-center gap-2.5 font-display text-xl font-bold">
-        <span className="grid size-9 place-items-center rounded-xl bg-indigo/15 text-indigo">
-          <Icon className="size-[18px]" aria-hidden />
-        </span>
-        Top 5 {label.toLowerCase()}
-      </h3>
-      <ol className="mt-5 space-y-3">
-        {items.slice(0, 5).map((f, i) => (
-          <li key={f.title} className="grid grid-cols-[1.75rem_1fr] items-baseline gap-2">
-            <span className="font-display text-lg font-bold tabular-nums text-cyan">{i + 1}</span>
-            <span>
-              <span className="font-medium">{f.title}</span>
-              {f.by && <span className="block text-sm text-muted">{f.by}</span>}
+    <div className="mt-4 grid grid-cols-[1.5rem_1fr] gap-1.5">
+      <span className="font-display text-lg font-bold leading-6 tabular-nums text-cyan">{rank}</span>
+      <div className="min-w-0">
+        <p className="text-sm font-medium leading-snug" dir={item.rtl ? "rtl" : undefined} lang={item.rtl ? "he" : undefined}>
+          {item.title}
+        </p>
+        {item.by && <p className="mt-0.5 text-xs text-muted">{item.by}</p>}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/*  Books: 3D cover that turns toward you on hover                  */
+/* ---------------------------------------------------------------- */
+
+function Book({ item, rank, index }: { item: Favorite; rank: number; index: number }) {
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 40, rotate: -4 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, ease, delay: index * 0.09 }}
+      className="group"
+    >
+      <div className="book-scene">
+        <div className="book" style={{ "--spine": item.color ?? "#334155" } as React.CSSProperties}>
+          <div className="book-cover">
+            {item.cover ? (
+              <Image src={item.cover} alt={`Cover of ${item.title}`} fill sizes="(min-width: 768px) 18vw, 45vw" className="object-cover" />
+            ) : (
+              <div
+                className="flex size-full flex-col justify-between p-4 text-white"
+                style={{ background: `linear-gradient(160deg, ${item.color ?? "#334155"}, #09090b)` }}
+              >
+                <span className="h-px w-10 bg-white/50" aria-hidden />
+                <span
+                  className="font-display text-xl font-bold leading-tight"
+                  dir={item.rtl ? "rtl" : undefined}
+                  lang={item.rtl ? "he" : undefined}
+                >
+                  {item.title}
+                </span>
+                <span className="h-px w-10 self-end bg-white/50" aria-hidden />
+              </div>
+            )}
+            <span className="book-shine" aria-hidden />
+          </div>
+        </div>
+      </div>
+      <Caption item={item} rank={rank} />
+    </motion.li>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/*  Albums: sleeve with a vinyl that slides out and spins on hover  */
+/* ---------------------------------------------------------------- */
+
+function Album({ item, rank, index }: { item: Favorite; rank: number; index: number }) {
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, ease, delay: index * 0.09 }}
+      className="group"
+    >
+      <div className="record" tabIndex={0} aria-label={`${item.title} by ${item.by}`}>
+        <div className="vinyl" aria-hidden>
+          {item.cover && (
+            <span className="vinyl-label">
+              <Image src={item.cover} alt="" fill sizes="80px" className="object-cover" />
             </span>
-          </li>
-        ))}
-      </ol>
+          )}
+        </div>
+        <div className="sleeve">
+          {item.cover && <Image src={item.cover} alt={`Cover of ${item.title}`} fill sizes="(min-width: 768px) 18vw, 45vw" className="object-cover" />}
+        </div>
+      </div>
+      <Caption item={item} rank={rank} />
+    </motion.li>
+  );
+}
+
+function Shelf({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-14 first:mt-0">
+      <h3 className="mb-6 font-display text-2xl font-bold tracking-tight">{title}</h3>
+      <ol className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-5">{children}</ol>
     </div>
   );
 }
 
 /** Personal favorites. Renders nothing until src/data/personal.ts has items. */
 export function Personal() {
-  const filled = lists.filter((l) => l.items.length > 0);
-  if (filled.length === 0) return null;
+  if (!favoriteBooks.length && !favoriteAlbums.length && !favoriteMovies.length) return null;
 
   return (
     <section aria-labelledby="personal-title" id="personal" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-28">
-      <div className="mb-12 grid gap-4 md:grid-cols-[1.2fr_1fr] md:items-end">
-        <h2 id="personal-title" className="font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-6xl">
+      <div className="mb-14 grid gap-4 md:grid-cols-[1.2fr_1fr] md:items-end">
+        <h2 id="personal-title" className="font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-6xl md:text-7xl">
           Off the clock
         </h2>
         <p className="max-w-md text-base leading-relaxed text-muted md:justify-self-end md:text-lg">{personalIntro}</p>
       </div>
-      <div className={`grid gap-5 ${filled.length === 3 ? "md:grid-cols-3" : filled.length === 2 ? "md:grid-cols-2" : ""}`}>
-        {filled.map((l) => (
-          <List key={l.id} label={l.label} icon={l.icon} items={l.items} />
-        ))}
-      </div>
+
+      {favoriteBooks.length > 0 && (
+        <Shelf title="Top 5 books">
+          {favoriteBooks.slice(0, 5).map((b, i) => (
+            <Book key={b.title} item={b} rank={i + 1} index={i} />
+          ))}
+        </Shelf>
+      )}
+
+      {favoriteAlbums.length > 0 && (
+        <Shelf title="Top 5 albums">
+          {favoriteAlbums.slice(0, 5).map((a, i) => (
+            <Album key={a.title} item={a} rank={i + 1} index={i} />
+          ))}
+        </Shelf>
+      )}
+
+      {favoriteMovies.length > 0 && (
+        <Shelf title="Top 5 movies">
+          {favoriteMovies.slice(0, 5).map((m, i) => (
+            <Book key={m.title} item={m} rank={i + 1} index={i} />
+          ))}
+        </Shelf>
+      )}
     </section>
   );
 }
