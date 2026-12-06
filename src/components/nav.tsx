@@ -50,7 +50,7 @@ export function Nav() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <Link href="/#top" className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight">
+        <Link href="/#top" className="-ml-1 flex min-h-11 items-center gap-2.5 px-1 font-display text-base font-bold tracking-tight">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" width={32} height={32} className="size-8" />
           <span className="hidden sm:inline">Itay Twito</span>

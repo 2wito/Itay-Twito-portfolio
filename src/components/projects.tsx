@@ -17,11 +17,15 @@ export function Preview({
   large,
   videoRef,
   playing,
+  armed,
+  onPlaying,
 }: {
   project: EnrichedProject;
   large?: boolean;
   videoRef?: React.RefObject<HTMLVideoElement | null>;
   playing?: boolean;
+  armed?: boolean;
+  onPlaying?: () => void;
 }) {
   const [failed, setFailed] = useState(false);
   const host = project.live ? new URL(project.live).host.replace(/^www\./, "") : project.repo ? `github.com/2wito/${project.repo}` : "private";
@@ -49,16 +53,20 @@ export function Preview({
         ) : (
           <Placeholder name={project.name} privateRepo={!project.repo} />
         )}
-        {project.video && videoRef && (
+        {/* Only mounted after the first hover: a <video> in the initial HTML
+            can hold back the page's load event in WebKit. */}
+        {project.video && videoRef && armed && (
           <video
             ref={videoRef}
             src={project.video}
             muted
             loop
             playsInline
-            preload="none"
+            autoPlay
+            preload="auto"
             aria-hidden
             tabIndex={-1}
+            onPlaying={onPlaying}
             className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`}
           />
         )}
@@ -108,28 +116,41 @@ export function Tags({ items, max }: { items: string[]; max?: number }) {
 
 /* ------------------------------------------------------------------ */
 
-/** Hover-to-play only where hovering exists and motion is welcome. */
+/**
+ * Hover-to-play only where hovering exists, motion is welcome and the
+ * browser can actually decode the VP9 WebM previews.
+ */
 function canPreview() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  if (typeof window === "undefined") return false;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  return document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== "";
 }
 
 function ProjectCard({ project, onOpen, wide }: { project: EnrichedProject; onOpen: () => void; wide: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [armed, setArmed] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   function start() {
+    if (!project.video || !canPreview()) return;
+    setHovering(true);
+    if (!armed) return setArmed(true); // mounts the <video>, which autoplays
     const v = videoRef.current;
-    if (!v || !canPreview()) return;
+    if (!v) return;
     v.currentTime = 0;
-    v.play().then(() => setPlaying(true)).catch(() => {});
+    v.play().catch(() => {});
   }
   function stop() {
-    videoRef.current?.pause();
+    setHovering(false);
     setPlaying(false);
+    videoRef.current?.pause();
+  }
+  function onPlaying() {
+    // the pointer may have left while the video was still loading
+    if (hovering) setPlaying(true);
+    else videoRef.current?.pause();
   }
 
   return (
@@ -153,7 +174,7 @@ function ProjectCard({ project, onOpen, wide }: { project: EnrichedProject; onOp
           wide ? "lg:grid-cols-[1.4fr_1fr] lg:items-center" : ""
         }`}
       >
-        <Preview project={project} large={wide} videoRef={videoRef} playing={playing} />
+        <Preview project={project} large={wide} videoRef={videoRef} playing={playing} armed={armed} onPlaying={onPlaying} />
         <div className="flex h-full flex-col px-1 pb-1">
           <div className="flex items-start justify-between gap-4">
             <h3 className={`font-display font-bold tracking-tight ${wide ? "text-3xl md:text-4xl" : "text-2xl"}`}>{project.name}</h3>
@@ -208,7 +229,7 @@ function ProjectDrawer({ project, onClose }: { project: EnrichedProject; onClose
   }, [onClose]);
 
   return (
-    <motion.div className="fixed inset-0 z-[70]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="fixed inset-0 z-[70]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <motion.div
         role="dialog"
@@ -216,7 +237,7 @@ function ProjectDrawer({ project, onClose }: { project: EnrichedProject; onClose
         aria-labelledby="drawer-title"
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
-        exit={{ x: "100%" }}
+        exit={{ x: "100%", transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
         transition={{ type: "spring", stiffness: 320, damping: 36 }}
         className="absolute inset-y-0 right-0 flex w-full max-w-2xl flex-col overflow-y-auto border-l border-line bg-bg"
       >
@@ -235,7 +256,7 @@ function ProjectDrawer({ project, onClose }: { project: EnrichedProject; onClose
 
         <div className="space-y-8 p-6 sm:p-8">
           <div>
-            <h3 id="drawer-title" className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+            <h3 id="drawer-title" className="break-words font-display text-[2.1rem] font-extrabold tracking-tight min-[390px]:text-4xl sm:text-5xl">
               {project.name}
             </h3>
             <p className="mt-3 text-lg leading-relaxed text-muted">{project.short}</p>

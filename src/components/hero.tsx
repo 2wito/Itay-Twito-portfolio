@@ -48,8 +48,12 @@ export function Hero() {
           <span className="sr-only">{profile.name}</span>
           <SplitWord word={profile.firstName} delay={0.15} />
           <br />
-          <span className="text-gradient">
-            <SplitWord word={profile.lastName} delay={0.35} />
+          {/* The gradient sits on the animated element itself: background-clip:text
+              doesn't reach into separately animated child letters. */}
+          <span className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
+            <span className="rise text-gradient inline-block" style={{ animationDelay: "0.4s" }}>
+              {profile.lastName}
+            </span>
           </span>
         </h1>
 

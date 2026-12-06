@@ -78,8 +78,8 @@ export function Contact() {
       </div>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12">
-          <div className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
-            <h2 id="contact-title" className="font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-6xl md:text-7xl">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
+            <h2 id="contact-title" className="min-w-0 break-words font-display text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.035em] min-[390px]:text-5xl sm:text-6xl md:text-7xl">
               Let&apos;s build something.
             </h2>
             <div className="md:justify-self-end">
@@ -114,7 +114,7 @@ export function Footer() {
         <p>
           {profile.name}. Built with Next.js, Tailwind and Framer Motion.
         </p>
-        <a href="#top" className="transition-colors hover:text-fg">
+        <a href="#top" className="-my-2 inline-flex min-h-11 items-center px-2 transition-colors hover:text-fg">
           Back to top
         </a>
       </div>
