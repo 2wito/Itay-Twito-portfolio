@@ -55,12 +55,29 @@
 }
 
 html {
+  /* Own background so body's gradients are laid out over the full page height,
+     not propagated to the viewport-sized canvas. */
+  background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
 
+/*
+ * Soft mesh glows spread down the whole page, alternating sides, so empty
+ * space below the hero carries the same gradient feel. Positions are a
+ * percentage of the page height; sizes are in vw so the shapes stay round.
+ */
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(75vw 55vw at 0% 15%, color-mix(in oklab, var(--mesh-a) 75%, transparent), transparent 70%),
+    radial-gradient(70vw 55vw at 100% 28%, color-mix(in oklab, var(--mesh-b) 75%, transparent), transparent 70%),
+    radial-gradient(75vw 55vw at 0% 42%, color-mix(in oklab, var(--mesh-c) 75%, transparent), transparent 70%),
+    radial-gradient(70vw 55vw at 100% 56%, color-mix(in oklab, var(--mesh-a) 75%, transparent), transparent 70%),
+    radial-gradient(75vw 55vw at 0% 70%, color-mix(in oklab, var(--mesh-b) 75%, transparent), transparent 70%),
+    radial-gradient(70vw 55vw at 100% 84%, color-mix(in oklab, var(--mesh-c) 75%, transparent), transparent 70%),
+    radial-gradient(90vw 50vw at 50% 100%, color-mix(in oklab, var(--mesh-a) 75%, transparent), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--fg);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -79,27 +96,58 @@ body {
 
 /* Fluid mesh blobs for the hero */
 @keyframes drift-a {
-  0%, 100% { transform: translate3d(-10%, -5%, 0) scale(1); }
-  50% { transform: translate3d(12%, 8%, 0) scale(1.15); }
+  0%, 100% { transform: translate3d(-30%, -15%, 0) scale(3); }
+  50% { transform: translate3d(36%, 24%, 0) scale(3); }
 }
 @keyframes drift-b {
-  0%, 100% { transform: translate3d(10%, 10%, 0) scale(1.1); }
-  50% { transform: translate3d(-14%, -6%, 0) scale(0.95); }
+  0%, 100% { transform: translate3d(30%, 30%, 0) scale(3); }
+  50% { transform: translate3d(-42%, -18%, 0) scale(3); }
 }
 @keyframes drift-c {
-  0%, 100% { transform: translate3d(0, 12%, 0) scale(0.9); }
-  50% { transform: translate3d(6%, -12%, 0) scale(1.2); }
+  0%, 100% { transform: translate3d(0, 36%, 0) scale(3); }
+  50% { transform: translate3d(18%, -36%, 0) scale(3); }
 }
-.blob { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: var(--mesh-opacity); will-change: transform; }
-.blob-a { background: var(--mesh-a); animation: drift-a 22s ease-in-out infinite; }
-.blob-b { background: var(--mesh-b); animation: drift-b 26s ease-in-out infinite; }
-.blob-c { background: var(--mesh-c); animation: drift-c 30s ease-in-out infinite; }
+/*
+ * Soft radial gradients instead of filter: blur(). Each blob is drawn at a
+ * small size and scaled up 3x on the compositor, so the GPU (or software
+ * rasterizer) never has to paint a huge texture. Drift animates translate
+ * only, and only on larger screens.
+ */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--mesh-opacity);
+  transform: scale(3);
+  transform-origin: center;
+}
+.blob-a { background: radial-gradient(circle, var(--mesh-a) 0%, transparent 65%); }
+.blob-b { background: radial-gradient(circle, var(--mesh-b) 0%, transparent 65%); }
+.blob-c { background: radial-gradient(circle, var(--mesh-c) 0%, transparent 65%); }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .blob { will-change: transform; }
+  .blob-a { animation: drift-a 22s ease-in-out infinite; }
+  .blob-b { animation: drift-b 26s ease-in-out infinite; }
+  .blob-c { animation: drift-c 30s ease-in-out infinite; }
+}
+
+/* Static mesh for inner pages. */
+.mesh {
+  background:
+    radial-gradient(50% 60% at 15% 10%, color-mix(in oklab, var(--mesh-a) 55%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 85% 20%, color-mix(in oklab, var(--mesh-b) 55%, transparent), transparent 70%);
+  opacity: var(--mesh-opacity);
+}
 
 .grain {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
-  mix-blend-mode: overlay;
-  opacity: 0.18;
+  opacity: 0.06;
 }
+
+/* Hero entrance — pure CSS so it runs before hydration. */
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fade-up { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .grid-lines {
   background-image:

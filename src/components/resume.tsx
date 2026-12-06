@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Briefcase, Download, GraduationCap, Layers, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
@@ -9,12 +9,12 @@ import { ChannelIcon } from "./brand-icons";
 import { SectionHeading } from "./section-heading";
 import { hasSkillIcon, SkillTile } from "./skill-icons";
 
-const tabs = [
+/** Shown one after another inside the resume card. */
+const sections = [
   { id: "experience", label: "Experience", icon: Briefcase },
-  { id: "skills", label: "Skills", icon: Layers },
   { id: "education", label: "Education", icon: GraduationCap },
+  { id: "skills", label: "Skills", icon: Layers },
 ] as const;
-type TabId = (typeof tabs)[number]["id"];
 
 function ProfilePhoto() {
   const [failed, setFailed] = useState(false);
@@ -41,7 +41,6 @@ function ProfilePhoto() {
 }
 
 export function Resume() {
-  const [tab, setTab] = useState<TabId>("experience");
   const quick = contactChannels.filter((c) => ["email", "linkedin", "github"].includes(c.id));
 
   return (
@@ -116,49 +115,19 @@ export function Resume() {
           <div className="min-w-0 p-6 sm:p-8 md:p-10">
             <p className="max-w-[65ch] text-base leading-relaxed text-muted md:text-[1.05rem]">{profile.summary}</p>
 
-            <div role="tablist" aria-label="Resume sections" className="mt-8 flex gap-1 overflow-x-auto rounded-full border border-line p-1 sm:w-fit">
-              {tabs.map((t) => {
-                const active = tab === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    role="tab"
-                    id={`tab-${t.id}`}
-                    aria-selected={active}
-                    aria-controls={`panel-${t.id}`}
-                    onClick={() => setTab(t.id)}
-                    className={`relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 sm:flex-none ${
-                      active ? "text-bg" : "text-muted hover:text-fg"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span layoutId="resume-tab" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />
-                    )}
-                    <t.icon className="relative size-4" aria-hidden />
-                    <span className="relative">{t.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-8 min-h-[24rem]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={tab}
-                  role="tabpanel"
-                  id={`panel-${tab}`}
-                  aria-labelledby={`tab-${tab}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  {tab === "experience" && <ExperiencePanel />}
-                  {tab === "skills" && <SkillsPanel />}
-                  {tab === "education" && <EducationPanel />}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+            {sections.map((s) => (
+              <div key={s.id} className="mt-12 border-t border-line pt-10 first-of-type:mt-10">
+                <h3 className="mb-6 flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight">
+                  <span className="grid size-9 place-items-center rounded-xl bg-cyan/10 text-cyan">
+                    <s.icon className="size-[18px]" aria-hidden />
+                  </span>
+                  {s.label}
+                </h3>
+                {s.id === "experience" && <ExperiencePanel />}
+                {s.id === "education" && <EducationPanel />}
+                {s.id === "skills" && <SkillsPanel />}
+              </div>
+            ))}
           </div>
         </div>
       </motion.article>

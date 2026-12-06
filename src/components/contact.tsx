@@ -74,7 +74,7 @@ export function Contact() {
   return (
     <section aria-labelledby="contact-title" id="contact" className="relative overflow-hidden py-24 md:py-32">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="blob blob-b bottom-[-40%] left-1/2 size-[40vmax] -translate-x-1/2 !opacity-25" />
+        <div className="blob blob-b bottom-[-10%] left-1/2 size-[14vmax] -translate-x-1/2 !opacity-25" />
       </div>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12">

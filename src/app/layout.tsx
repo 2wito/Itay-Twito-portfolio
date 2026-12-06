@@ -9,7 +9,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 const description =
-  "Itay Twito — Software Engineer in Tel Aviv. B.Sc. Computer Science (96 GPA, Dean's List). Full-stack TypeScript, Node.js, C++ and AI projects. Open to software engineering roles.";
+  "Software Engineer in Tel Aviv. B.Sc. Computer Science, 96 GPA, Dean's List. I build full-stack products with advanced AI tools and teach others to do the same. Open to software engineering roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),

@@ -17,6 +17,8 @@ export type Project = {
   repo?: string; // GitHub repo name under the profile user
   live?: string;
   image?: string;
+  /** Short muted loop played on hover; record with `npm run previews`. */
+  video?: string;
   categories: Exclude<Category, "All">[];
   featured?: boolean;
   short: string;
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     repo: "claude-zero-2-hero",
     live: "https://www.claude-code-hebrew.com",
     image: "/projects/claude-code-hebrew.png",
+    video: "/projects/claude-code-hebrew.webm",
     featured: true,
     categories: ["Full-Stack & AI"],
     short: "A bilingual (Hebrew RTL + English) interactive course that teaches non-developers to build with Claude Code.",
@@ -49,6 +52,7 @@ export const projects: Project[] = [
     name: "M&N Burger",
     live: "https://m-n-burger.vercel.app",
     image: "/projects/mn-burger.png",
+    video: "/projects/mn-burger.webm",
     featured: true,
     categories: ["Full-Stack & AI"],
     short: "The website I built for a burger restaurant. Thousands of visitors a month browse the menu and order from it.",
@@ -68,6 +72,7 @@ export const projects: Project[] = [
     repo: "Amirnet150",
     live: "https://www.amirnet-150.com",
     image: "/projects/ez-amirnet.png",
+    video: "/projects/ez-amirnet.webm",
     categories: ["Full-Stack & AI"],
     short: "A free simulator for Israel's Amirnet English exam, with timed sections, score estimates and flashcards.",
     problem: "Prep courses for the university English placement test are expensive, and free practice rarely matches the real test's timing and format.",
@@ -84,6 +89,7 @@ export const projects: Project[] = [
     repo: "FitCheck-AI",
     live: "https://fit-check-ai-lyart.vercel.app",
     image: "/projects/fitcheck-ai.png",
+    video: "/projects/fitcheck-ai.webm",
     categories: ["Full-Stack & AI"],
     short: "A virtual closet and AI stylist: photograph your clothes, then build outfits by hand or let Gemini pick one.",
     problem: "Most people wear a fraction of what they own because they can't see their closet at a glance or plan outfits ahead.",
@@ -101,6 +107,7 @@ export const projects: Project[] = [
     repo: "EZ-Health",
     live: "https://ez-health-six.vercel.app",
     image: "/projects/ez-health.png",
+    video: "/projects/ez-health.webm",
     categories: ["Full-Stack & AI", "Systems & C++"],
     short:
       "Apple Health analytics with an AI training coach, powered by a C++20 parser compiled to WebAssembly.",
@@ -126,6 +133,7 @@ export const projects: Project[] = [
     repo: "Linux-Zero-2-Hero",
     live: "https://linux-zero-2-hero.vercel.app",
     image: "/projects/linux-zero-2-hero.png",
+    video: "/projects/linux-zero-2-hero.webm",
     categories: ["Systems & C++"],
     short: "A free Hebrew Linux guide, from the first terminal command to advanced administration.",
     problem: "There's very little structured Linux material in Hebrew for people starting out.",
@@ -141,6 +149,7 @@ export const projects: Project[] = [
     repo: "EZ-Dashboard",
     live: "https://2wito.github.io/EZ-Dashboard/",
     image: "/projects/noc-out.jpg",
+    video: "/projects/noc-out.webm",
     categories: ["Backend & DevOps"],
     short: "A command center for NOC teams: shift handoffs, customer health, environments, tickets and runbooks on one screen.",
     problem:

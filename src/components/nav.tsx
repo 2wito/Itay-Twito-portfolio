@@ -3,13 +3,15 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "#resume", label: "Resume" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#resume", label: "Resume" },
+  { href: "/ai", label: "AI" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function ThemeToggle() {
@@ -48,19 +50,22 @@ export function Nav() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <a href="#top" className="font-display text-lg font-extrabold tracking-tight" aria-label="Itay Twito, back to top">
-          it<span className="text-cyan">.</span>
-        </a>
+        <Link href="/#top" className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icon.svg" alt="" width={32} height={32} className="size-8" />
+          <span className="hidden sm:inline">Itay Twito</span>
+          <span className="sr-only sm:hidden">Itay Twito home</span>
+        </Link>
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="rounded-full px-4 py-2 text-sm text-muted transition-colors duration-200 hover:text-fg"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href={profile.resumePdf}
@@ -73,12 +78,12 @@ export function Nav() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-85 sm:inline-flex"
           >
             Get in touch
-          </a>
+          </Link>
           <button
             type="button"
             className="grid size-10 cursor-pointer place-items-center rounded-full text-muted hover:text-fg md:hidden"
@@ -103,14 +108,14 @@ export function Nav() {
             className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-glass p-2 backdrop-blur-xl md:hidden"
           >
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="block rounded-2xl px-4 py-3 font-display text-2xl font-bold hover:bg-surface-2"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <a
               href={profile.resumePdf}

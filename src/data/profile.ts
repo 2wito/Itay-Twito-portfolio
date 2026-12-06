@@ -14,7 +14,7 @@ export const profile = {
   location: "Holon / Tel Aviv, Israel",
   status: "Open to Software Engineering Roles",
   photo: "/profile.jpg",
-  siteUrl: "https://itay-twito.vercel.app", // ← change after you deploy
+  siteUrl: "https://www.itay-twito.com",
   githubUser: "2wito",
   tagline:
     "I build and ship products with today's most advanced AI tools, from Claude Code and Cursor to LLM APIs, and I teach others to do the same. I follow every new release in the AI world closely. CS graduate, NOC & QA engineer at a Tel Aviv cybersecurity company, IDF reserve commander.",
@@ -144,21 +144,6 @@ export const experience: TimelineItem[] = [
       "Partner with R&D and Product to resolve production bugs.",
     ],
     stack: ["TypeScript", "Node.js", "PostgreSQL", "Docker", "Linux", "Grafana", "OpenSearch", "Jira"],
-  },
-  {
-    role: "Operations & Field Manager",
-    org: "Jewish Agency — Camp Kimama & Birthright",
-    period: "2022 – 2024",
-    points: ["Ran operations for 500+ campers at Camp Kimama, NY, and for Birthright groups."],
-  },
-  {
-    role: "Platoon Sergeant & Commander",
-    org: "IDF — Nahal Brigade",
-    period: "2019 – 2021 · Reserve 2023 – Present",
-    points: [
-      "Lead combat forces: ownership and fast decision-making under pressure.",
-      "Promoted to senior command roles without officer training.",
-    ],
   },
 ];
 

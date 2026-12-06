@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Lock, Star, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Lock, Share2, Star, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { categories, type Category } from "@/data/projects";
 import type { EnrichedProject } from "@/lib/github";
@@ -11,7 +12,17 @@ import { SectionHeading } from "./section-heading";
 
 /* ------------------------------------------------------------------ */
 
-function Preview({ project, large }: { project: EnrichedProject; large?: boolean }) {
+export function Preview({
+  project,
+  large,
+  videoRef,
+  playing,
+}: {
+  project: EnrichedProject;
+  large?: boolean;
+  videoRef?: React.RefObject<HTMLVideoElement | null>;
+  playing?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const host = project.live ? new URL(project.live).host.replace(/^www\./, "") : project.repo ? `github.com/2wito/${project.repo}` : "private";
   return (
@@ -37,6 +48,19 @@ function Preview({ project, large }: { project: EnrichedProject; large?: boolean
           />
         ) : (
           <Placeholder name={project.name} privateRepo={!project.repo} />
+        )}
+        {project.video && videoRef && (
+          <video
+            ref={videoRef}
+            src={project.video}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden
+            tabIndex={-1}
+            className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`}
+          />
         )}
       </div>
     </div>
@@ -68,7 +92,7 @@ function Placeholder({ name, privateRepo }: { name: string; privateRepo: boolean
   );
 }
 
-function Tags({ items, max }: { items: string[]; max?: number }) {
+export function Tags({ items, max }: { items: string[]; max?: number }) {
   const shown = max ? items.slice(0, max) : items;
   return (
     <ul className="flex flex-wrap gap-1.5">
@@ -84,7 +108,30 @@ function Tags({ items, max }: { items: string[]; max?: number }) {
 
 /* ------------------------------------------------------------------ */
 
+/** Hover-to-play only where hovering exists and motion is welcome. */
+function canPreview() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 function ProjectCard({ project, onOpen, wide }: { project: EnrichedProject; onOpen: () => void; wide: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  function start() {
+    const v = videoRef.current;
+    if (!v || !canPreview()) return;
+    v.currentTime = 0;
+    v.play().then(() => setPlaying(true)).catch(() => {});
+  }
+  function stop() {
+    videoRef.current?.pause();
+    setPlaying(false);
+  }
+
   return (
     <motion.li
       layout
@@ -97,12 +144,16 @@ function ProjectCard({ project, onOpen, wide }: { project: EnrichedProject; onOp
       <button
         type="button"
         onClick={onOpen}
+        onMouseEnter={start}
+        onMouseLeave={stop}
+        onFocus={start}
+        onBlur={stop}
         aria-haspopup="dialog"
         className={`group relative grid h-full w-full cursor-pointer gap-6 rounded-3xl border border-line bg-surface p-4 text-left transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-2xl hover:shadow-cyan/5 sm:p-5 dark:bg-surface/60 ${
           wide ? "lg:grid-cols-[1.4fr_1fr] lg:items-center" : ""
         }`}
       >
-        <Preview project={project} large={wide} />
+        <Preview project={project} large={wide} videoRef={videoRef} playing={playing} />
         <div className="flex h-full flex-col px-1 pb-1">
           <div className="flex items-start justify-between gap-4">
             <h3 className={`font-display font-bold tracking-tight ${wide ? "text-3xl md:text-4xl" : "text-2xl"}`}>{project.name}</h3>
@@ -216,6 +267,12 @@ function ProjectDrawer({ project, onClose }: { project: EnrichedProject; onClose
                 <Lock className="size-4" aria-hidden /> Source is private
               </span>
             )}
+            <Link
+              href={`/projects/${project.slug}`}
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium transition-colors hover:border-cyan hover:text-cyan"
+            >
+              <Share2 className="size-4" aria-hidden /> Project page
+            </Link>
           </div>
 
           <Preview project={project} large />

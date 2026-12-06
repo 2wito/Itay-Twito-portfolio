@@ -1,6 +1,7 @@
 import { Contact, Footer } from "@/components/contact";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
+import { Personal } from "@/components/personal";
 import { Projects } from "@/components/projects";
 import { Resume } from "@/components/resume";
 import { SocialRail } from "@/components/social-rail";
@@ -23,6 +24,7 @@ export default async function Home() {
         <Resume />
         <Projects projects={projects} />
         <Contact />
+        <Personal />
       </main>
       <Footer />
     </>
