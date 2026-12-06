@@ -30,6 +30,24 @@ const args = process.argv.slice(2);
 const force = args.includes("--force");
 const only = args.filter((a) => !a.startsWith("--"));
 
+// Cookie / consent banners spoil screenshots. Click the first visible button
+// whose text looks like an "accept" or "close" action (English + Hebrew).
+const DISMISS = /^(accept( all)?|agree|got it|ok(ay)?|close|i understand|continue|אישור( והמשך)?|מאשר(ת)?|הבנתי|סגור|קבל(ה)?|המשך)$/i;
+async function dismissPopups(page) {
+  const buttons = page.locator("button, [role=button]");
+  const n = await buttons.count();
+  for (let i = 0; i < n; i++) {
+    const b = buttons.nth(i);
+    if (!(await b.isVisible().catch(() => false))) continue;
+    const text = ((await b.innerText().catch(() => "")) || "").trim();
+    if (DISMISS.test(text)) {
+      await b.click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(600);
+      return;
+    }
+  }
+}
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: "dark" });
 
@@ -44,6 +62,7 @@ for (const { slug, live } of targets) {
   try {
     await page.goto(live, { waitUntil: "networkidle", timeout: 45_000 });
     await page.waitForTimeout(1500);
+    await dismissPopups(page);
     await page.screenshot({ path: file });
     console.log(`saved ${slug} ← ${live}`);
   } catch (err) {
