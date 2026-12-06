@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <header className="mt-8">
           <p className="text-sm text-cyan">{project.categories.join(" / ")}</p>
-          <h1 className="mt-3 min-w-0 break-words font-display text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.035em] min-[390px]:text-5xl sm:text-7xl">{project.name}</h1>
+          <h1 className="mt-3 min-w-0 font-display text-[clamp(1.85rem,10vw,3rem)] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-7xl">{project.name}</h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted sm:text-xl">{project.short}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </header>
 
         <div className="mt-12">
-          <Preview project={project} large />
+          <Preview project={project} large priority />
         </div>
 
         {project.metrics && (

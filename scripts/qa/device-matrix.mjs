@@ -60,7 +60,14 @@ async function overflowCheck(page) {
         if (!clipped) out.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ").slice(0, 3).join(".")} [${Math.round(r.left)}..${Math.round(r.right)}]`);
       }
     }
-    return [...new Set(out)].slice(0, 6);
+    // text wider than its own box (clipped by an overflow-hidden ancestor)
+    for (const el of document.querySelectorAll("h1, h2, h3, p, a, button")) {
+      if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === "visible" && el.clientWidth > 0 && !el.closest("[aria-hidden=true]"))
+        out.push(`clipped text: ${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" (${el.scrollWidth}>${el.clientWidth})`);
+      const r = el.getBoundingClientRect();
+      if (r.width && r.right > vw + 2) out.push(`off-screen: ${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" right=${Math.round(r.right)}`);
+    }
+    return [...new Set(out)].slice(0, 8);
   });
 }
 

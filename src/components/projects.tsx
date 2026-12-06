@@ -19,6 +19,7 @@ export function Preview({
   playing,
   armed,
   onPlaying,
+  priority,
 }: {
   project: EnrichedProject;
   large?: boolean;
@@ -26,6 +27,8 @@ export function Preview({
   playing?: boolean;
   armed?: boolean;
   onPlaying?: () => void;
+  /** Load immediately (use for the main image above the fold). */
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const host = project.live ? new URL(project.live).host.replace(/^www\./, "") : project.repo ? `github.com/2wito/${project.repo}` : "private";
@@ -49,6 +52,8 @@ export function Preview({
             sizes={large ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
             className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             onError={() => setFailed(true)}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
           />
         ) : (
           <Placeholder name={project.name} privateRepo={!project.repo} />

@@ -11,7 +11,7 @@ function Caption({ item, rank }: { item: Favorite; rank: number }) {
     <div className="mt-4 grid grid-cols-[1.5rem_1fr] gap-1.5">
       <span className="font-display text-lg font-bold leading-6 tabular-nums text-cyan">{rank}</span>
       <div className="min-w-0">
-        <p className="text-sm font-medium leading-snug" dir={item.rtl ? "rtl" : undefined} lang={item.rtl ? "he" : undefined}>
+        <p className="break-words text-sm font-medium leading-snug" dir={item.rtl ? "rtl" : undefined} lang={item.rtl ? "he" : undefined}>
           {item.title}
         </p>
         {item.by && <p className="mt-0.5 text-xs text-muted">{item.by}</p>}
@@ -108,11 +108,11 @@ export function Personal() {
 
   return (
     <section aria-labelledby="personal-title" id="personal" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-28">
-      <div className="mb-14 grid grid-cols-1 gap-4 md:grid-cols-[1.2fr_1fr] md:items-end">
-        <h2 id="personal-title" className="min-w-0 break-words font-display text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.035em] min-[390px]:text-5xl sm:text-6xl md:text-7xl">
+      <div className="mb-14 grid grid-cols-1 gap-4 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <h2 id="personal-title" className="min-w-0 font-display text-[clamp(1.85rem,10vw,3rem)] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
           Off the clock
         </h2>
-        <p className="max-w-md text-base leading-relaxed text-muted md:justify-self-end md:text-lg">{personalIntro}</p>
+        <p className="max-w-md text-base leading-relaxed text-muted lg:justify-self-end md:text-lg">{personalIntro}</p>
       </div>
 
       {favoriteBooks.length > 0 && (

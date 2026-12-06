@@ -27,10 +27,10 @@ function ChannelCard({ c, index }: { c: ContactChannel; index: number }) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
       style={{ "--tint": channelTint[c.id] } as React.CSSProperties}
-      className="group relative flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors duration-200 hover:border-[color:var(--tint)] dark:bg-surface/60"
+      className="group relative flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 min-[380px]:gap-4 min-[380px]:p-4 transition-colors duration-200 hover:border-[color:var(--tint)] dark:bg-surface/60"
     >
       <span
-        className="grid size-12 shrink-0 place-items-center rounded-[22%] text-white shadow-sm ring-1 ring-black/5 transition-transform duration-200 group-hover:-translate-y-0.5 dark:ring-white/10"
+        className="grid size-11 shrink-0 min-[380px]:size-12 place-items-center rounded-[22%] text-white shadow-sm ring-1 ring-black/5 transition-transform duration-200 group-hover:-translate-y-0.5 dark:ring-white/10"
         style={{ background: channelBg[c.id] }}
       >
         <ChannelIcon id={c.id} className="size-6" />
@@ -41,7 +41,7 @@ function ChannelCard({ c, index }: { c: ContactChannel; index: number }) {
           href={c.href}
           target={external ? "_blank" : undefined}
           rel={external ? "noreferrer" : undefined}
-          className="block truncate font-medium after:absolute after:inset-0 after:rounded-2xl"
+          className="block truncate text-[15px] font-medium min-[380px]:text-base after:absolute after:inset-0 after:rounded-2xl"
         >
           {c.display}
         </a>
@@ -60,7 +60,7 @@ function ChannelCard({ c, index }: { c: ContactChannel; index: number }) {
           </button>
         )}
         {!c.copy && (
-          <span className="pointer-events-none grid size-11 place-items-center text-muted transition-colors group-hover:text-[color:var(--tint)]" aria-hidden>
+          <span className="pointer-events-none grid size-11 place-items-center max-[379px]:hidden text-muted transition-colors group-hover:text-[color:var(--tint)]" aria-hidden>
             <ArrowUpRight className="size-4" />
           </span>
         )}
@@ -73,16 +73,13 @@ export function Contact() {
   const email = contactChannels.find((c) => c.id === "email");
   return (
     <section aria-labelledby="contact-title" id="contact" className="relative overflow-hidden py-24 md:py-32">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="blob blob-b bottom-[-10%] left-1/2 size-[14vmax] -translate-x-1/2 !opacity-25" />
-      </div>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-12">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
-            <h2 id="contact-title" className="min-w-0 break-words font-display text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.035em] min-[390px]:text-5xl sm:text-6xl md:text-7xl">
+        <div className="grid grid-cols-1 gap-12">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <h2 id="contact-title" className="min-w-0 font-display text-[clamp(1.85rem,10vw,3rem)] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-6xl">
               Let&apos;s build something.
             </h2>
-            <div className="md:justify-self-end">
+            <div className="lg:justify-self-end">
               <p className="max-w-md text-lg leading-relaxed text-muted">
                 I&apos;m looking for an entry-level or junior software engineering role on a product team. Pick whichever channel suits you; I usually reply the same day.
               </p>
@@ -96,7 +93,7 @@ export function Contact() {
               )}
             </div>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {contactChannels.map((c, i) => (
               <ChannelCard key={c.id} c={c} index={i} />
             ))}

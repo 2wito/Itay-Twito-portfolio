@@ -63,21 +63,13 @@ html {
 }
 
 /*
- * Soft mesh glows spread down the whole page, alternating sides, so empty
- * space below the hero carries the same gradient feel. Positions are a
- * percentage of the page height; sizes are in vw so the shapes stay round.
+ * Page-wide gradient glow. A single fixed layer (see .page-glow in layout)
+ * is painted once and composited, so scrolling never repaints it. The old
+ * approach (huge radial gradients on <body>) cost seconds of paint work on
+ * slower phones.
  */
 body {
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(75vw 55vw at 0% 15%, color-mix(in oklab, var(--mesh-a) 75%, transparent), transparent 70%),
-    radial-gradient(70vw 55vw at 100% 28%, color-mix(in oklab, var(--mesh-b) 75%, transparent), transparent 70%),
-    radial-gradient(75vw 55vw at 0% 42%, color-mix(in oklab, var(--mesh-c) 75%, transparent), transparent 70%),
-    radial-gradient(70vw 55vw at 100% 56%, color-mix(in oklab, var(--mesh-a) 75%, transparent), transparent 70%),
-    radial-gradient(75vw 55vw at 0% 70%, color-mix(in oklab, var(--mesh-b) 75%, transparent), transparent 70%),
-    radial-gradient(70vw 55vw at 100% 84%, color-mix(in oklab, var(--mesh-c) 75%, transparent), transparent 70%),
-    radial-gradient(90vw 50vw at 50% 100%, color-mix(in oklab, var(--mesh-a) 75%, transparent), transparent 70%);
-  background-repeat: no-repeat;
+  background: transparent;
   color: var(--fg);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -128,6 +120,18 @@ body {
   .blob-a { animation: drift-a 22s ease-in-out infinite; }
   .blob-b { animation: drift-b 26s ease-in-out infinite; }
   .blob-c { animation: drift-c 30s ease-in-out infinite; }
+}
+
+.page-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  background:
+    radial-gradient(55% 45% at 0% 10%, color-mix(in oklab, var(--mesh-a) 45%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 100% 45%, color-mix(in oklab, var(--mesh-b) 45%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 0% 95%, color-mix(in oklab, var(--mesh-c) 40%, transparent), transparent 70%);
 }
 
 /* Static mesh for inner pages. */
@@ -191,7 +195,8 @@ body {
   inset: 0 auto 0 0;
   width: 28px;
   background: linear-gradient(90deg, color-mix(in oklab, var(--spine) 60%, black), var(--spine));
-  transform: rotateY(-90deg) translateZ(0) translateX(-14px);
+  /* fold back from the left edge: spans the book depth behind the cover */
+  transform: translateZ(14px) rotateY(90deg);
   transform-origin: left;
 }
 /* page edges */
@@ -203,7 +208,8 @@ body {
   right: 0;
   width: 26px;
   background: repeating-linear-gradient(90deg, #f5f1e8 0 2px, #ddd6c6 2px 3px);
-  transform: rotateY(90deg) translateZ(-12px);
+  /* fold back from the right edge, behind the cover */
+  transform: translateZ(14px) rotateY(-90deg);
   transform-origin: right;
 }
 .book-shine {
