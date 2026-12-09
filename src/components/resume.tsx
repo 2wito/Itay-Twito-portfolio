@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { contactChannels, education, experience, highlights, profile, skillGroups } from "@/data/profile";
 import { ChannelIcon } from "./brand-icons";
+import { ChannelLink } from "./channel-link";
 import { SectionHeading } from "./section-heading";
 import { hasSkillIcon, SkillTile } from "./skill-icons";
 
@@ -97,16 +98,15 @@ export function Resume() {
 
             <div className="mt-4 flex justify-center gap-2 lg:justify-start">
               {quick.map((c) => (
-                <a
+                <ChannelLink
                   key={c.id}
-                  href={c.href}
-                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  channel={c}
                   rel="noreferrer"
                   aria-label={c.label}
                   className="grid size-11 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-cyan hover:text-cyan"
                 >
                   <ChannelIcon id={c.id} className="size-[18px]" />
-                </a>
+                </ChannelLink>
               ))}
             </div>
           </div>
