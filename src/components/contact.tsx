@@ -4,16 +4,18 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { contactChannels, profile, type ContactChannel } from "@/data/profile";
 import { ChannelIcon, channelBg, channelTint } from "./brand-icons";
+import { ChannelLink, channelCopy, useChannelDisplay } from "./channel-link";
 import { useToast } from "./toast";
 
 function ChannelCard({ c, index }: { c: ContactChannel; index: number }) {
   const toast = useToast();
-  const external = c.href.startsWith("http");
+  const display = useChannelDisplay(c);
 
   async function copy() {
-    if (!c.copy) return;
+    const value = channelCopy(c);
+    if (!value) return;
     try {
-      await navigator.clipboard.writeText(c.copy);
+      await navigator.clipboard.writeText(value);
       toast(`${c.label} copied`);
     } catch {
       toast(`Couldn't copy. Select the text instead.`);
@@ -37,14 +39,12 @@ function ChannelCard({ c, index }: { c: ContactChannel; index: number }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm text-muted">{c.label}</p>
-        <a
-          href={c.href}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noreferrer" : undefined}
+        <ChannelLink
+          channel={c}
           className="block truncate text-[15px] font-medium min-[380px]:text-base after:absolute after:inset-0 after:rounded-2xl"
         >
-          {c.display}
-        </a>
+          {display}
+        </ChannelLink>
         <p className="truncate text-xs text-muted">{c.hint}</p>
       </div>
       <div className="relative z-10 flex shrink-0 gap-1">
@@ -84,12 +84,12 @@ export function Contact() {
                 I&apos;m looking for an entry-level or junior software engineering role on a product team. Pick whichever channel suits you; I usually reply the same day.
               </p>
               {email && (
-                <a
-                  href={email.href}
+                <ChannelLink
+                  channel={email}
                   className="mt-6 inline-flex h-12 items-center rounded-full bg-fg px-6 font-medium text-bg transition-opacity duration-200 hover:opacity-85"
                 >
                   Email {profile.firstName}
-                </a>
+                </ChannelLink>
               )}
             </div>
           </div>

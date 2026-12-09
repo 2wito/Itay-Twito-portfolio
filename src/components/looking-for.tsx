@@ -1,6 +1,7 @@
 import { Check, Download, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { contactChannels, lookingFor, profile } from "@/data/profile";
+import { ChannelLink } from "./channel-link";
 
 /** "Open to work" block right under the hero: what I want and what I bring. */
 export function LookingFor() {
@@ -51,22 +52,20 @@ export function LookingFor() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {email && (
-            <a
-              href={email.href}
+            <ChannelLink
+              channel={email}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 font-medium text-bg transition-opacity hover:opacity-85"
             >
               <Mail className="size-4" aria-hidden /> Email me
-            </a>
+            </ChannelLink>
           )}
           {whatsapp && (
-            <a
-              href={whatsapp.href}
-              target="_blank"
-              rel="noreferrer"
+            <ChannelLink
+              channel={whatsapp}
               className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 font-medium transition-colors hover:border-[#25D366] hover:text-[#25D366]"
             >
               <FaWhatsapp className="size-4" aria-hidden /> WhatsApp
-            </a>
+            </ChannelLink>
           )}
           <a
             href={profile.resumePdf}

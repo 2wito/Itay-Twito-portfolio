@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { contactChannels } from "@/data/profile";
 import { ChannelIcon } from "./brand-icons";
+import { ChannelLink } from "./channel-link";
 
 const RAIL = ["github", "linkedin", "whatsapp", "email"] as const;
 
@@ -18,17 +19,16 @@ export function SocialRail() {
       className="fixed bottom-8 left-6 z-40 hidden flex-col items-center gap-1 xl:flex"
     >
       {items.map((c) => (
-        <a
+        <ChannelLink
           key={c.id}
-          href={c.href}
-          target={c.href.startsWith("http") ? "_blank" : undefined}
+          channel={c}
           rel="noreferrer"
           aria-label={c.label}
           title={c.label}
           className="grid size-10 place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-cyan"
         >
           <ChannelIcon id={c.id} className="size-[18px]" />
-        </a>
+        </ChannelLink>
       ))}
       <span className="mt-2 h-20 w-px bg-line-strong" aria-hidden />
     </motion.aside>

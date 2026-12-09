@@ -52,13 +52,29 @@ export type ContactChannel = {
   /** Value copied to clipboard. Omit to hide the copy button. */
   copy?: string;
   hint: string;
+  /**
+   * display / copy / href are encoded with reveal() from src/lib/obfuscate.ts
+   * and decoded only in the browser, so scrapers never see them.
+   */
+  protected?: true;
+  /** Shown during server render (and before hydration) instead of an encoded display. */
+  fallbackDisplay?: string;
 };
 
 /* ------------------------------------------------------------------ */
 /*  Contact channels — plug in your handles here                       */
 /* ------------------------------------------------------------------ */
-const EMAIL = "itay2wito@gmail.com";
-const PHONE_E164 = "+972532777144"; // digits only, with country code
+/*
+ * Email and phone are stored encoded (see src/lib/obfuscate.ts for how to
+ * generate new values). Never put them here as plain text.
+ */
+const EMAIL_ENC = "bW9jLmxpYW1nQG90aXcyeWF0aQ==";
+const MAILTO_ENC =
+  "ZWxvcjAyJXJlZW5pZ25FMDIlZXJhd3Rmb1MwMiVyb2ludUo9dGNlamJ1cz9tb2MubGlhbWdAb3RpdzJ5YXRpOm90bGlhbQ=="; // email link with the "Junior Software Engineer role" subject
+const TEL_ENC = "NDQxNzc3MjM1Mjc5KzpsZXQ=";
+const WHATSAPP_ENC =
+  "LmVsb3IwMiVhMDIldHVvYmEwMiVrbGF0MDIlb3QwMiVkZXRuYXcwMiVkbmEwMiVvaWxvZnRyb3AwMiVydW95MDIld2FzMDIlSTAyJUMyJXlhdEkwMiVpSD10eGV0PzQ0MTc3NzIzNTI3OS9lbS5hdy8vOnNwdHRo"; // WhatsApp link with a prefilled message
+const SIGNAL_PHONE_ENC = "NDQxNzc3MjM1Mjc5Ky9wIy9lbS5sYW5naXMvLzpzcHR0aA==";
 const SIGNAL_USERNAME = ""; // e.g. "itay.42" — leave "" to use your phone number
 const LINKEDIN = "https://www.linkedin.com/in/itay-twito";
 const GITHUB = "https://github.com/2wito";
@@ -70,35 +86,36 @@ export const contactChannels: ContactChannel[] = (
     {
       id: "email",
       label: "Email",
-      display: EMAIL,
-      href: `mailto:${EMAIL}?subject=${encodeURIComponent("Junior Software Engineer role")}`,
-      copy: EMAIL,
+      display: EMAIL_ENC,
+      href: MAILTO_ENC,
+      copy: EMAIL_ENC,
+      fallbackDisplay: "Send me an email",
+      protected: true,
       hint: "Best for job offers and intros",
     },
     {
       id: "phone",
       label: "Phone",
       display: "Call me",
-      href: `tel:${PHONE_E164}`,
+      href: TEL_ENC,
+      protected: true,
       hint: "Tap to call, Israel time (GMT+2)",
     },
     {
       id: "whatsapp",
       label: "WhatsApp",
       display: "Chat on WhatsApp",
-      href: `https://wa.me/${PHONE_E164.replace("+", "")}?text=${encodeURIComponent(
-        "Hi Itay, I saw your portfolio and wanted to talk about a role."
-      )}`,
+      href: WHATSAPP_ENC,
+      protected: true,
       hint: "Fastest way to reach me",
     },
     {
       id: "signal",
       label: "Signal",
       display: SIGNAL_USERNAME ? `@${SIGNAL_USERNAME}` : "Message on Signal",
-      href: SIGNAL_USERNAME
-        ? `https://signal.me/#u/${SIGNAL_USERNAME}`
-        : `https://signal.me/#p/${PHONE_E164}`,
+      href: SIGNAL_USERNAME ? `https://signal.me/#u/${SIGNAL_USERNAME}` : SIGNAL_PHONE_ENC,
       copy: SIGNAL_USERNAME || undefined,
+      ...(SIGNAL_USERNAME ? {} : { protected: true as const }),
       hint: "End-to-end encrypted chat",
     },
     {
